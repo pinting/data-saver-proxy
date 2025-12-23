@@ -6,7 +6,6 @@ import (
 	"io"
 	"log"
 	"net/http"
-	"strings"
 
 	"github.com/pinting/data-saver-proxy/internal/config"
 )
@@ -17,11 +16,11 @@ func transform(resp *http.Response, req *http.Request) ([]byte, int, string, Enc
 	if err != nil {
 		log.Printf("Failed to read response: %v", err)
 
-		return []byte{}, statusCode, contentType, ""
+		return []byte{}, statusCode, contentType, EncodingNone
 	}
 
 	if len(data) == 0 {
-		return []byte{}, statusCode, contentType, ""
+		return []byte{}, statusCode, contentType, EncodingNone
 	}
 
 	var upstreamEncoding Encoding
@@ -37,32 +36,29 @@ func transform(resp *http.Response, req *http.Request) ([]byte, int, string, Enc
 	if err != nil {
 		log.Printf("Failed to decompress upstream response: %v", err)
 
-		return []byte{}, http.StatusInternalServerError, contentType, ""
+		return []byte{}, http.StatusInternalServerError, contentType, EncodingNone
 	}
 
-	mimeType := http.DetectContentType(data)
+	dataType := detectDataType(data)
+	action, ok := config.Filters[dataType]
 
-	switch {
-	case strings.HasPrefix(mimeType, "image"):
+	log.Printf("Detected data type %s with filter = %v", dataType, ok)
+
+	if !ok {
+		return []byte{}, http.StatusConflict, contentType, EncodingNone
+	}
+
+	switch action {
+	case config.ActionKeep:
+		break
+	case config.ActionImage:
 		data, contentType, err = compressImage(data, contentType)
 
 		if err != nil {
 			log.Printf("Failed to compress image: %v", err)
 
-			return data, http.StatusConflict, contentType, ""
+			return data, http.StatusInternalServerError, contentType, EncodingNone
 		}
-	case strings.HasPrefix(mimeType, "font"):
-		fallthrough
-	case strings.HasPrefix(mimeType, "text"):
-		fallthrough
-	case mimeType == "application/javascript":
-		fallthrough
-	case mimeType == "application/xml":
-		fallthrough
-	case mimeType == "application/json":
-		// Continue
-	default:
-		return []byte{}, http.StatusConflict, contentType, ""
 	}
 
 	var downstreamEncoding Encoding
@@ -73,7 +69,7 @@ func transform(resp *http.Response, req *http.Request) ([]byte, int, string, Enc
 	if len(data) > config.RespSizeLimit {
 		log.Printf("Response (%d) is over the limit (%d)", len(data), config.RespSizeLimit)
 
-		return []byte{}, http.StatusConflict, contentType, ""
+		return []byte{}, http.StatusConflict, contentType, EncodingNone
 	}
 
 	return data, statusCode, contentType, downstreamEncoding

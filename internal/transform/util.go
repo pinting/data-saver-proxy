@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"fmt"
 	"io"
+	"mime"
 	"net/http"
 	"strings"
 
@@ -62,4 +63,15 @@ func getContentEncodings(resp *http.Response) []Encoding {
 	}
 
 	return encodings
+}
+
+func detectDataType(data []byte) string {
+	contentType := http.DetectContentType(data)
+	mediaType, _, err := mime.ParseMediaType(contentType)
+
+	if err != nil {
+		return contentType
+	}
+
+	return mediaType
 }

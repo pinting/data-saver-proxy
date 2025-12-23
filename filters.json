@@ -1,0 +1,146 @@
+[
+    {
+        "name": "image/bmp",
+        "action": 2
+    },
+    {
+        "name": "image/jpeg",
+        "action": 2
+    },
+    {
+        "name": "image/jpg",
+        "action": 2
+    },
+    {
+        "name": "image/png",
+        "action": 2
+    },
+    {
+        "name": "image/gif",
+        "action": 2
+    },
+    {
+        "name": "image/webp",
+        "action": 2
+    },
+    {
+        "name": "image/svg+xml",
+        "action": 2
+    },
+    {
+        "name": "image/tiff",
+        "action": 2
+    },
+    {
+        "name": "image/x-icon",
+        "action": 2
+    },
+    {
+        "name": "image/vnd.microsoft.icon",
+        "action": 2
+    },
+    {
+        "name": "image/avif",
+        "action": 2
+    },
+    {
+        "name": "text/plain",
+        "action": 1
+    },
+    {
+        "name": "text/html",
+        "action": 1
+    },
+    {
+        "name": "text/css",
+        "action": 1
+    },
+    {
+        "name": "text/javascript",
+        "action": 1
+    },
+    {
+        "name": "application/javascript",
+        "action": 1
+    },
+    {
+        "name": "application/x-javascript",
+        "action": 1
+    },
+    {
+        "name": "application/json",
+        "action": 1
+    },
+    {
+        "name": "text/json",
+        "action": 1
+    },
+    {
+        "name": "application/ld+json",
+        "action": 1
+    },
+    {
+        "name": "application/xml",
+        "action": 1
+    },
+    {
+        "name": "text/xml",
+        "action": 1
+    },
+    {
+        "name": "application/xhtml+xml",
+        "action": 1
+    },
+    {
+        "name": "application/rss+xml",
+        "action": 1
+    },
+    {
+        "name": "application/atom+xml",
+        "action": 1
+    },
+    {
+        "name": "application/soap+xml",
+        "action": 1
+    },
+    {
+        "name": "application/x-xml",
+        "action": 1
+    },
+    {
+        "name": "font/woff",
+        "action": 1
+    },
+    {
+        "name": "font/woff2",
+        "action": 1
+    },
+    {
+        "name": "font/ttf",
+        "action": 1
+    },
+    {
+        "name": "font/otf",
+        "action": 1
+    },
+    {
+        "name": "application/font-woff",
+        "action": 1
+    },
+    {
+        "name": "application/font-woff2",
+        "action": 1
+    },
+    {
+        "name": "application/x-font-ttf",
+        "action": 1
+    },
+    {
+        "name": "application/x-font-otf",
+        "action": 1
+    },
+    {
+        "name": "application/vnd.ms-fontobject",
+        "action": 1
+    }
+]

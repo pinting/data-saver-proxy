@@ -9,15 +9,6 @@ import (
 	"github.com/klauspost/compress/zstd"
 )
 
-type Encoding string
-
-const (
-	EncodingNone   Encoding = ""
-	EncodingGzip   Encoding = "gzip"
-	EncodingBrotli Encoding = "br"
-	EncodingZstd   Encoding = "ztsd"
-)
-
 func compress(data []byte, encodings []Encoding) ([]byte, Encoding, error) {
 	switch {
 	case slices.Contains(encodings, EncodingBrotli):
