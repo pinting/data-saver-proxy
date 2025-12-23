@@ -10,15 +10,15 @@ Usage of ./data-saver-proxy:
   -addr string
     	HTTP proxy listen address (default ":8080")
   -buffer int
-    	Maximum buffer size in bytes for response processing (default: 5 MB) (default 5242880)
+    	Maximum buffer size in bytes for response processing (default 5242880)
   -cert string
-    	CA certificate file (for intercepting HTTPS) (default "./certs/cert.pem")
+    	CA certificate file for intercepting HTTPS (default "./certs/cert.pem")
   -filters string
     	Filter options (default "./filters.json")
   -key string
-    	CA private key file (for intercepting HTTPS) (default "./certs/key.pem")
+    	CA private key file for intercepting HTTPS (default "./certs/key.pem")
   -limit int
-    	Maximum processed response size (default: 512 KB) (default 524288)
+    	Maximum processed response size (default 524288)
   -quality int
-    	JPEG quality between 1 and 100 (default: 1) (default 15)
+    	JPEG quality between 1 and 100 (default 15)
 ```
